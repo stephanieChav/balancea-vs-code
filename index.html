@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Balancea — Control de presupuesto y gastos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+  <!-- 1. INICIO (LANDING PAGE) -->
+  <div id="landingView" class="landing">
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#top" class="brand" aria-label="Balancea inicio">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2.2" />
+              <path d="M12 3a9 9 0 0 1 9 9h-9V3Z" fill="currentColor" />
+            </svg>
+          </span>
+          <span class="brand-name">balancea</span>
+        </a>
+
+        <nav class="landing-nav" aria-label="Navegación principal">
+          <a href="#ventajas">Ventajas</a>
+          <a href="#suscripciones">Planes</a>
+        </nav>
+
+        <div class="header-actions">
+          <button type="button" class="icon-btn" id="landingThemeBtn" title="Cambiar tema"
+            aria-label="Cambiar tema"></button>
+          <button type="button" class="btn-outline" id="goLoginBtn">Iniciar sesión</button>
+          <button type="button" class="btn-primary-sm" id="goRegisterBtn">Crear cuenta</button>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="landing-hero">
+        <div class="container landing-hero-grid">
+          <div class="landing-hero-copy">
+            <p class="kicker">Finanzas personales y empresariales</p>
+            <h1>Organiza tu mes, aparta por semana y controla lo que gastas.</h1>
+            <p class="lead">
+              Divide tu ingreso en categorías claras, desglosa apartados como renta, comida o servicios para saber
+              cuánto guardar cada semana y registra tus gastos diarios sin perder de vista tu saldo real.
+            </p>
+            <div class="hero-cta-row">
+              <button type="button" class="btn-primary" id="heroStartBtn">Comenzar gratis</button>
+              <a href="#suscripciones" class="btn-outline btn-lg">Ver planes y beneficios</a>
+            </div>
+            <p class="micro-note">Sin tarjetas requeridas para el plan básico. Disponible para uso personal y empresas.
+            </p>
+          </div>
+
+          <div class="preview-card" aria-hidden="true">
+            <div class="preview-head">
+              <span>Ejemplo mensual · Esenciales</span>
+              <strong>$9,500 / mes</strong>
+            </div>
+            <div class="preview-row">
+              <div>
+                <b>Vivienda y renta</b>
+                <small>$6,000 al mes</small>
+              </div>
+              <span class="weekly-chip">$1,500 / sem</span>
+            </div>
+            <div class="preview-row">
+              <div>
+                <b>Comida y despensa</b>
+                <small>$2,400 al mes</small>
+              </div>
+              <span class="weekly-chip">$600 / sem</span>
+            </div>
+            <div class="preview-row">
+              <div>
+                <b>Luz, agua y transporte</b>
+                <small>$1,100 al mes</small>
+              </div>
+              <span class="weekly-chip">$275 / sem</span>
+            </div>
+            <div class="preview-foot">
+              <span>Disponible tras gastos registrados</span>
+              <strong>$4,120.00</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="ventajas" class="landing-section">
+        <div class="container">
+          <div class="section-head">
+            <p class="kicker">Por qué usar Balancea</p>
+            <h2>Hecho para saber exactamente cuánto puedes gastar hoy</h2>
+          </div>
+
+          <div class="benefits-grid">
+            <article class="benefit-item">
+              <h3>Meta semanal automática</h3>
+              <p>Si pagas renta, luz o proveedores cada mes, Balancea divide cada apartado entre semanas para que sepas
+                cuánto reservar sin sorpresas a fin de mes.</p>
+            </article>
+            <article class="benefit-item">
+              <h3>Apartados dentro de cada categoría</h3>
+              <p>No solo ves un porcentaje general: desglosa tus esenciales (vivienda, comida, agua, luz, transporte) o
+                gastos especiales a tu medida.</p>
+            </article>
+            <article class="benefit-item">
+              <h3>Gastos individuales al instante</h3>
+              <p>Registra cada compra o pago realizado y observa cómo disminuye de inmediato el saldo disponible de esa
+                categoría.</p>
+            </article>
+            <article class="benefit-item">
+              <h3>Personal y empresarial</h3>
+              <p>Cambia entre tu presupuesto personal o el de tu negocio según su tamaño (chica, mediana o grande) y
+                giro comercial.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="suscripciones" class="landing-section section-tinted">
+        <div class="container">
+          <div class="plans-toolbar">
+            <div>
+              <p class="kicker">Suscripciones</p>
+              <h2>Elige el nivel que se adapte a ti</h2>
+              <p class="muted">Ahorra hasta un 20% al elegir facturación anual.</p>
+            </div>
+            <div class="plans-switches">
+              <div class="seg-control" role="group" aria-label="Tipo de plan">
+                <button type="button" class="active" data-landing-ptype="personal">Personal</button>
+                <button type="button" data-landing-ptype="business">Empresarial</button>
+              </div>
+              <div class="seg-control" role="group" aria-label="Periodo">
+                <button type="button" class="active" data-landing-billing="annual">Anual</button>
+                <button type="button" data-landing-billing="monthly">Mensual <em>-20%</em></button>
+              </div>
+            </div>
+          </div>
+
+          <div id="landingPlansGrid" class="plans-grid"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>balancea · Planificador financiero en MXN</span>
+        <span>Prototipo académico web</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- 2. INICIO DE SESIÓN Y REGISTRO -->
+  <section id="authView" class="auth-wrap hidden">
+    <div class="auth-card">
+      <div class="auth-top">
+        <button type="button" class="btn-back" id="backToLandingBtn">← Volver al inicio</button>
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2.2" />
+              <path d="M12 3a9 9 0 0 1 9 9h-9V3Z" fill="currentColor" />
+            </svg>
+          </span>
+          <span class="brand-name">balancea</span>
+        </div>
+      </div>
+
+      <div class="auth-tabs" role="tablist">
+        <button type="button" class="active" data-auth-tab="login" role="tab">Iniciar sesión</button>
+        <button type="button" data-auth-tab="register" role="tab">Crear cuenta</button>
+      </div>
+
+      <!-- Formulario Login -->
+      <form id="loginForm" novalidate>
+        <div class="field">
+          <label for="loginUser">Usuario</label>
+          <input id="loginUser" autocomplete="username" placeholder="Ej. admin" required>
+        </div>
+        <div class="field">
+          <label for="loginPass">Contraseña</label>
+          <input id="loginPass" type="password" autocomplete="current-password" placeholder="Tu contraseña" required>
+        </div>
+        <div class="error" id="loginError" role="alert"></div>
+        <button class="btn-primary full" type="submit">Entrar</button>
+
+        <div class="demo-box">
+          <div>
+            <span class="demo-title">Crear una cuenta</span>
+            <span class="demo-creds">Crea una cuenta para guardar tus datos de forma segura.</span>
+          </div>
+          <button type="button" class="btn-ghost-sm" id="demoFillBtn">Registrarse</button>
+        </div>
+      </form>
+
+      <!-- Formulario Registro -->
+      <form id="registerForm" class="hidden" novalidate>
+        <div class="two-cols">
+          <div class="field">
+            <label for="regName">Nombre o usuario</label>
+            <input id="regName" placeholder="Ej. Sofía" required>
+          </div>
+          <div class="field">
+            <label for="regPass">Contraseña</label>
+            <input id="regPass" type="password" placeholder="Mín. 8 caracteres" minlength="8" required>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Tipo de perfil</label>
+          <div class="seg-control full-seg" role="group" aria-label="Perfil de cuenta">
+            <button type="button" class="active" data-reg-mode="personal">Personal</button>
+            <button type="button" data-reg-mode="business">Empresarial</button>
+          </div>
+        </div>
+
+        <div id="regBizFields" class="two-cols hidden">
+          <div class="field">
+            <label for="regBizSize">Escala de empresa</label>
+            <select id="regBizSize">
+              <option value="small">Pequeña (1–10)</option>
+              <option value="medium">Mediana (11–50)</option>
+              <option value="large">Grande (+50)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="regBizIndustry">Giro</label>
+            <select id="regBizIndustry">
+              <option value="retail">Comercio / tienda</option>
+              <option value="food">Alimentos / restaurante</option>
+              <option value="services">Servicios profesionales</option>
+              <option value="technology">Tecnología</option>
+              <option value="manufacturing">Manufactura</option>
+              <option value="other">Otro negocio</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="two-cols">
+          <div class="field">
+            <label for="regPlanTier">Nivel de suscripción</label>
+            <select id="regPlanTier"></select>
+          </div>
+          <div class="field">
+            <label for="regBilling">Facturación</label>
+            <select id="regBilling">
+              <option value="annual">Anual (-20% recomendado)</option>
+              <option value="monthly">Mensual</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="error" id="regError" role="alert"></div>
+        <button class="btn-primary full" type="submit">Crear cuenta y entrar</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- 3. APLICACIÓN PRINCIPAL -->
+  <div id="appView" class="app-shell hidden">
+    <header class="topbar no-print">
+      <div class="container topbar-inner">
+        <div class="topbar-left">
+          <div class="brand">
+            <span class="brand-mark" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none">
+                <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2.2" />
+                <path d="M12 3a9 9 0 0 1 9 9h-9V3Z" fill="currentColor" />
+              </svg>
+            </span>
+            <span class="brand-name">balancea</span>
+          </div>
+
+          <nav class="top-nav desktop-only" aria-label="Secciones de la aplicación">
+            <button type="button" class="nav-btn active" data-app-tab="budget">Presupuesto</button>
+            <button type="button" class="nav-btn" data-app-tab="expenses">Gastos realizados</button>
+            <button type="button" class="nav-btn" data-app-tab="plans">Suscripción</button>
+          </nav>
+        </div>
+
+        <div class="top-actions">
+          <button type="button" class="plan-status-btn" id="currentPlanBadge" title="Ver o cambiar plan">Gratis</button>
+          <button type="button" class="icon-btn" id="appThemeBtn" title="Cambiar tema"
+            aria-label="Cambiar tema"></button>
+          <span class="user-chip desktop-only" id="userNameChip">admin</span>
+          <button type="button" class="btn-outline btn-sm" id="logoutBtn">Salir</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container app-main">
+      <!-- Banner de anuncio (solo visible en plan Gratis) -->
+      <aside id="adBanner" class="ad-banner hidden no-print" aria-label="Espacio publicitario">
+        <div class="ad-content">
+          <span class="ad-tag">Anuncio</span>
+          <p><strong>Cuenta de ahorro sin comisiones</strong> — Haz crecer tu reserva mensual desde $100 MXN.</p>
+        </div>
+        <button type="button" class="btn-text" id="removeAdsBtn">Quitar anuncios</button>
+      </aside>
+
+      <!-- SUBVISTA A: PRESUPUESTO -->
+      <section id="budgetTab">
+        <div class="page-head">
+          <div>
+            <h1 id="configTitle">Presupuesto personal</h1>
+            <p class="muted" id="configSub">Distribuye tu ingreso, define apartados y calcula tu meta semanal.</p>
+          </div>
+          <div class="page-head-actions no-print">
+            <div class="seg-control" role="tablist" aria-label="Modo de presupuesto">
+              <button type="button" class="active" data-mode="personal" role="tab">Personal</button>
+              <button type="button" data-mode="business" role="tab">Empresa</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="controls-bar">
+          <div class="field">
+            <label id="incomeLabel" for="income">Ingreso mensual neto (MXN)</label>
+            <input id="income" type="number" min="0" step="100" value="18000">
+          </div>
+          <div class="field">
+            <label for="profile">Perfil de distribución</label>
+            <select id="profile">
+              <option value="balanced">Equilibrado</option>
+              <option value="savings">Ahorro prioritario</option>
+              <option value="growth">Crecimiento / metas</option>
+              <option value="custom">Personalizado</option>
+            </select>
+          </div>
+          <div class="field hidden" id="sizeField">
+            <label for="size">Tamaño de empresa</label>
+            <select id="size">
+              <option value="small">Pequeña (1–10)</option>
+              <option value="medium">Mediana (11–50)</option>
+              <option value="large">Grande (+50)</option>
+            </select>
+          </div>
+          <div class="field hidden" id="industryField">
+            <label for="industry">Tipo de negocio</label>
+            <select id="industry">
+              <option value="retail">Comercio / tienda</option>
+              <option value="food">Restaurante / alimentos</option>
+              <option value="services">Servicios profesionales</option>
+              <option value="technology">Tecnología</option>
+              <option value="manufacturing">Manufactura</option>
+              <option value="other">Otro negocio</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Resumen de 4 cifras -->
+        <div class="summary-4">
+          <div class="stat">
+            <small>Ingreso mensual</small>
+            <strong id="statIncome">$18,000.00</strong>
+          </div>
+          <div class="stat">
+            <small>Presupuestado</small>
+            <strong id="statAssigned">$18,000.00</strong>
+          </div>
+          <div class="stat">
+            <small>Gastado en el mes</small>
+            <strong id="statSpent">$0.00</strong>
+          </div>
+          <div class="stat" id="statAvailableCard">
+            <small id="statAvailableLabel">Disponible para gastar</small>
+            <strong id="statAvailable">$18,000.00</strong>
+          </div>
+        </div>
+
+        <div class="layout">
+          <!-- Columna izquierda: Categorías y Apartados -->
+          <section class="panel">
+            <div class="panel-head">
+              <div class="alloc-title-group">
+                <h2>Categorías y apartados</h2>
+                <span class="total-pill" id="totalPct">100%</span>
+              </div>
+              <div class="panel-tools no-print">
+                <button type="button" class="btn-text hidden" id="autoBalanceBtn">Cuadrar al 100%</button>
+                <button type="button" class="btn-text hidden" id="resetProfileBtn">Restablecer</button>
+                <button type="button" class="btn-ghost-sm" id="copySummaryBtn">Copiar</button>
+                <button type="button" class="btn-ghost-sm" id="printBtn">PDF</button>
+              </div>
+            </div>
+
+            <div id="allocations" class="categories-list"></div>
+
+            <div class="alloc-footer no-print">
+              <button type="button" class="btn-add" id="addCategoryBtn">+ Agregar categoría</button>
+            </div>
+          </section>
+
+          <!-- Columna derecha: Gráfica, Análisis y Sugerencias -->
+          <aside class="right-col">
+            <section class="panel">
+              <h2>Distribución</h2>
+              <p class="panel-sub">Reparto actual de tu ingreso mensual.</p>
+              <div class="donut-wrap">
+                <div class="donut-box">
+                  <svg id="donutSvg" class="donut-svg" viewBox="0 0 160 160" aria-label="Gráfico de distribución"></svg>
+                  <div class="donut-center">
+                    <b id="donutTotal">100%</b>
+                    <span id="donutCaption">asignado</span>
+                  </div>
+                </div>
+                <div class="legend" id="legend"></div>
+              </div>
+            </section>
+
+            <!-- Bloque Análisis Pro / Sugerencias (bloqueado en Gratis y Estándar) -->
+            <section class="panel" id="insightsPanel">
+              <div class="panel-head-tight">
+                <div>
+                  <h2>Análisis y sugerencias</h2>
+                  <p class="panel-sub" id="insightsSub">Detalle de consumo y recomendaciones para tu perfil.</p>
+                </div>
+                <span class="tier-lock-badge hidden" id="insightsLockBadge">Plan Pro</span>
+              </div>
+
+              <div id="insightsLocked" class="locked-box hidden">
+                <p>Desbloquea el análisis detallado de tus gastos, alertas de consumo semanal y sugerencias
+                  personalizadas con el plan <strong>Pro</strong>.</p>
+                <button type="button" class="btn-primary btn-sm" id="upgradeToProBtn">Ver plan Pro</button>
+              </div>
+
+              <div id="insightsContent" class="hidden">
+                <div class="insight-metrics" id="insightMetrics"></div>
+                <div class="recommendations" id="recommendations"></div>
+              </div>
+            </section>
+          </aside>
+        </div>
+      </section>
+
+      <!-- SUBVISTA B: GASTOS REALIZADOS -->
+      <section id="expensesTab" class="hidden">
+        <div class="page-head">
+          <div>
+            <h1>Gastos realizados</h1>
+            <p class="muted">Cada gasto registrado descuenta automáticamente del disponible de su categoría.</p>
+          </div>
+        </div>
+
+        <div class="expenses-layout">
+          <section class="panel">
+            <h2>Registrar gasto</h2>
+            <p class="panel-sub">Anota compras o pagos individuales.</p>
+
+            <form id="expenseForm" novalidate>
+              <div class="field">
+                <label for="expDesc">Concepto o descripción</label>
+                <input id="expDesc" placeholder="Ej. Despensa semanal, recibo de luz..." maxlength="60" required>
+              </div>
+              <div class="two-cols">
+                <div class="field">
+                  <label for="expAmount">Monto (MXN)</label>
+                  <input id="expAmount" type="number" min="0.01" step="0.01" placeholder="0.00" required>
+                </div>
+                <div class="field">
+                  <label for="expDate">Fecha</label>
+                  <input id="expDate" type="date" required>
+                </div>
+              </div>
+              <div class="two-cols">
+                <div class="field">
+                  <label for="expCategory">Categoría</label>
+                  <select id="expCategory"></select>
+                </div>
+                <div class="field">
+                  <label for="expSubitem">Apartado (opcional)</label>
+                  <select id="expSubitem"></select>
+                </div>
+              </div>
+              <div class="error" id="expError" role="alert"></div>
+              <button type="submit" class="btn-primary full">Agregar gasto</button>
+            </form>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head">
+              <div>
+                <h2>Historial del mes</h2>
+                <p class="panel-sub" id="expCountText">0 gastos registrados</p>
+              </div>
+              <select id="expFilterCat" class="compact-select" aria-label="Filtrar por categoría"></select>
+            </div>
+
+            <div id="expensesList" class="expenses-list"></div>
+          </section>
+        </div>
+      </section>
+
+      <!-- SUBVISTA C: SUSCRIPCIONES -->
+      <section id="plansTab" class="hidden">
+        <div class="plans-toolbar">
+          <div>
+            <h1>Planes y suscripción</h1>
+            <p class="muted">Cambia de nivel en cualquier momento para probar sus funciones en el prototipo.</p>
+          </div>
+          <div class="plans-switches">
+            <div class="seg-control" role="group" aria-label="Tipo de plan">
+              <button type="button" class="active" data-app-ptype="personal">Personal</button>
+              <button type="button" data-app-ptype="business">Empresarial</button>
+            </div>
+            <div class="seg-control" role="group" aria-label="Periodo">
+              <button type="button" class="active" data-app-billing="monthly">Mensual</button>
+              <button type="button" data-app-billing="annual">Anual <em>-20%</em></button>
+            </div>
+          </div>
+        </div>
+
+        <div id="appPlansGrid" class="plans-grid"></div>
+      </section>
+    </main>
+
+    <!-- Navegación inferior para teléfono -->
+    <nav class="mobile-nav no-print" aria-label="Navegación móvil">
+      <button type="button" class="mobile-nav-btn active" data-app-tab="budget">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="7" height="7" rx="1" />
+          <rect x="14" y="3" width="7" height="7" rx="1" />
+          <rect x="3" y="14" width="7" height="7" rx="1" />
+          <rect x="14" y="14" width="7" height="7" rx="1" />
+        </svg>
+        <span>Presupuesto</span>
+      </button>
+      <button type="button" class="mobile-nav-btn" data-app-tab="expenses">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 5v14M5 12h14" />
+        </svg>
+        <span>Gastos</span>
+      </button>
+      <button type="button" class="mobile-nav-btn" data-app-tab="plans">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 2l3 7h7l-5.5 4.5L18.5 21 12 17l-6.5 4 2-7.5L2 9h7l3-7Z" />
+        </svg>
+        <span>Planes</span>
+      </button>
+    </nav>
+  </div>
+
+  <section id="checkoutModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="closeCheckoutBtn" aria-label="Cerrar">×</button>
+      <p class="kicker">Suscripción</p>
+      <h2 id="checkoutTitle">Datos de pago</h2>
+      <p class="muted" id="checkoutPlanLabel"></p>
+      <form id="checkoutForm">
+        <div class="field"><label for="cardName">Nombre en la tarjeta</label><input id="cardName" autocomplete="off" maxlength="80"></div>
+        <div class="field"><label for="cardNumber">Número de tarjeta</label><input id="cardNumber" inputmode="numeric" autocomplete="off" placeholder="Cualquier dato de prueba" maxlength="80"></div>
+        <div class="two-cols">
+          <div class="field"><label for="cardExpiry">Vencimiento</label><input id="cardExpiry" inputmode="text" autocomplete="off" placeholder="Cualquier dato" maxlength="30"></div>
+          <div class="field"><label for="cardCvc">CVV</label><input id="cardCvc" type="text" inputmode="text" autocomplete="off" placeholder="Cualquier dato" maxlength="30"></div>
+        </div>
+        <p class="checkout-notice">Modo demostración: acepta cualquier dato y actualiza el plan. No hay cobro; los datos de tarjeta no se guardan.</p>
+        <div class="error" id="checkoutError" role="alert"></div>
+        <button class="btn-primary full" type="submit">Actualizar plan (modo demo)</button>
+      </form>
+    </div>
+  </section>
+
+  <section id="financeChat" class="finance-chat hidden" aria-label="Asistente financiero">
+    <div id="chatPanel" class="chat-panel hidden">
+      <div class="chat-header"><div><strong>Balancea IA</strong><small>Consejos para administrar mejor tu dinero</small></div><button id="chatCloseBtn" class="modal-close" type="button" aria-label="Cerrar chat">×</button></div>
+      <div id="chatMessages" class="chat-messages" aria-live="polite"><div class="chat-bubble assistant">¡Hola! Cuéntame qué quieres organizar: gastos, ahorro, deudas o el presupuesto de tu negocio.</div></div>
+      <form id="chatForm" class="chat-form"><label class="sr-only" for="chatInput">Escribe tu pregunta</label><textarea id="chatInput" rows="2" maxlength="2000" placeholder="Ej. ¿Cómo puedo ahorrar más cada mes?" required></textarea><button type="submit" class="btn-primary" id="chatSendBtn">Enviar</button></form>
+      <p class="chat-footnote">Orientación educativa. No sustituye asesoría financiera profesional.</p>
+    </div>
+    <button type="button" id="chatToggleBtn" class="chat-toggle" aria-expanded="false" aria-controls="chatPanel"><span aria-hidden="true">✦</span> Asesor financiero</button>
+  </section>
+
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/app.js"></script>
+</body>
+
+</html>

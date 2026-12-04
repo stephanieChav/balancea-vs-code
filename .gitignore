@@ -1,0 +1,19 @@
+# Dependencias y archivos locales
+node_modules/
+
+# Secretos locales
+.env
+.env.*
+!.env.example
+
+# Modelo local de IA (descargar por separado)
+*.gguf
+
+# Datos persistentes de Docker y respaldos
+balancea_data/
+backups/
+
+# Logs y temporales
+*.log
+.DS_Store
+Thumbs.db

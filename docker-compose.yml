@@ -1,0 +1,47 @@
+services:
+  db:
+    image: postgres:17-alpine
+    container_name: balancea-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: balancea
+      POSTGRES_USER: balancea
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Define POSTGRES_PASSWORD en el archivo .env}
+    volumes:
+      - balancea_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U balancea -d balancea"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  ai:
+    image: ghcr.io/ggml-org/llama.cpp:server
+    container_name: balancea-ai
+    restart: unless-stopped
+    command: ["--host", "0.0.0.0", "--port", "8080", "-m", "/models/Ministral-3-3B-Reasoning-2512-UD-Q4_K_XL.gguf", "--ctx-size", "4096", "--n-gpu-layers", "0"]
+    volumes:
+      - type: bind
+        source: \${MODEL_PATH:-../../../Downloads/Ministral-3-3B-Reasoning-2512-UD-Q4_K_XL.gguf}
+        target: /models/Ministral-3-3B-Reasoning-2512-UD-Q4_K_XL.gguf
+        read_only: true
+
+  app:
+    build: .
+    container_name: balancea-app
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+      ai:
+        condition: service_started
+    environment:
+      PORT: 3000
+      DATABASE_URL: postgresql://balancea:${POSTGRES_PASSWORD:?Define POSTGRES_PASSWORD en el archivo .env}@db:5432/balancea
+      JWT_SECRET: ${JWT_SECRET:?Define JWT_SECRET en el archivo .env}
+      AI_BASE_URL: http://ai:8080/v1
+    ports:
+      - "3001:3000"
+
+volumes:
+  balancea_data:
